@@ -38,4 +38,13 @@ class UserChallenge(models.Model):
     
 def __str__(self):
     return f"{self.user.username} - {self.challenge.title} [{self.status}]"
+
+
+class UserProfile(models.Model):
     
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    total_xp = models.IntegerField(default=0)
+    level = models.IntegerField(default=1)
+    
+    def __str__(self):
+        return f"{self.user.username} - {self.total_xp} XP (Level {self.level})"
