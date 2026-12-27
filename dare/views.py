@@ -1,7 +1,9 @@
 from django.shortcuts import get_object_or_404, redirect, render
-from .models import Challenge, UserChallenge
-
-
+from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
+from .models import Challenge, UserChallenge, UserProfile
+@login_required(login_url='login')
 def home(request):
     random_dare = Challenge.objects.order_by('?').first()
     context = {'dare': random_dare}
