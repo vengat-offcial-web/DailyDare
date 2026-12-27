@@ -4,3 +4,6 @@ from django.contrib import admin
 
 admin.site.register(Challenge)
 admin.site.register(UserChallenge)
+
+
+
